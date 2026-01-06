@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skateboard Indonesia</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #45e860;
+        }
+
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            min-height: 420px;
+
+            background-image: url("gambarUAS/nb.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0.75),
+                rgba(0, 0, 0, 0.45)
+            );
+            z-index: 1;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            color: #4dde05;
+            text-align: center;
+            padding: 20px;
+            max-width: 900px;
+            animation: slideFade 1.2s ease;
+        }
+
+        .banner-content h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .banner-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .banner-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            background-color: #2e7d32;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .banner-btn:hover {
+            background-color: #1b5e20;
+            transform: translateY(-4px);
+        }
+
+        @keyframes slideFade {
+            from {
+            opacity: 0;
+            transform: translateY(40px);
+            }
+            to {
+            opacity: 1;
+            transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .banner {
+            height: 65vh;
+            }
+
+            .banner-content h1 {
+            font-size: 2.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+            height: 55vh;
+            min-height: 320px;
+            }
+
+            .banner-content h1 {
+            font-size: 2.1rem;
+            }
+
+            .banner-content p {
+            font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner {
+            height: 50vh;
+            min-height: 280px;
+            }
+
+            .banner-content h1 {
+            font-size: 1.7rem;
+            }
+
+            .banner-btn {
+            padding: 10px 24px;
+            font-size: 14px;
+            }
+        }
+
+        .container {
+            padding: 20px;
+            text-align: center;
+            background-color: #1b5e20;
+            background-size: cover;
+            color: white;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .wisata {
+            margin-top: 20px;
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            color: black;
+            font-size: medium;
+        }
+
+        .wisata img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 8px;
+        }
+
+        footer {
+            margin-top: 10px;
+            background-color: #1b5e20;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-top-right-radius: 50px;
+        }
+
+        body {
+            margin: 0;
+            background-color: darkgrey;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+
+            background: transparent;
+            transition: 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #4caf50;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            background: rgba(0,0,0,0.9);
+            border-radius: 6px;
+            min-width: 200px;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu li:hover .dropdown {
+            display: block;
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+
+        @media (max-width: 768px) {
+            .navbar {
+            padding: 14px 24px;
+            }
+
+            .nav-toggle {
+            display: block;
+            }
+
+        .nav-menu {
+            position: absolute;
+            top: 70px;
+            right: 0;
+            width: 100%;
+            height: 0;
+            overflow: hidden;
+
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0,0,0,0.95);
+            transition: height 0.4s ease;
+        }
+
+        .nav-menu.active {
+            height: 300px;
+            padding-top: 20px;
+        }
+
+        .nav-menu li:hover .dropdown {
+            display: none;
+        }
+
+        .dropdown {
+            position: static;
+            background: none;
+        }
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-clock {
+            color: #4caf50;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.4);
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-clock {
+                font-size: 0.85rem;
+            }
+        }
+
+
+        .content{
+            width: 900px;
+            padding: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: white;
+        }
+        .active{
+            background-color: #1b5e20;
+        }
+    </style>
+</head>
+
+<body>
+
+    <link rel="stylesheet" href="nav.css">
+
+    <nav class="navbar" id="navbar">
+    <div class="nav-left">
+        <span class="nav-logo">Skateboard</span>
+        <span class="nav-clock" id="clock">00:00:00</span>
+    </div>
+
+    <div class="nav-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-menu" id="navMenu">
+        <li><a href="Index.html" class="active">Home</a></li>
+        <li><a href="Profile.html">Profile</a></li>
+        <li><a href="Gallery.html">Gallery</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+    </ul>
+    </nav>
+
+    <script>
+    function updateClock() {
+    const now = new Date();
+    let hours = now.getHours().toString().padStart(2, '0');
+    let minutes = now.getMinutes().toString().padStart(2, '0');
+    let seconds = now.getSeconds().toString().padStart(2, '0');
+
+    document.getElementById("clock").innerText =
+        hours + ":" + minutes + ":" + seconds;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+    }
+
+    function closeMenu() {
+    document.getElementById("navMenu").classList.remove("active");
+    }
+
+    window.addEventListener("scroll", function () {
+    document.getElementById("navbar")
+        .classList.toggle("scrolled", window.scrollY > 50);
+    });
+    </script>
+
+
+
+    <section class="banner">
+        <div class="banner-content">
+            <h1>Selamat Datang di Skateboard Indonesia</h1>
+            <p> Jelajahi Dunia Skateboard dan Trik keren </p>
+        </div>
+    </section>
+
+    <div class="container">
+  <h2>Apa Itu Dunia Skateboard</h2>
+
+  <p>
+    Dunia skateboard adalah budaya olahraga ekstrem yang menggunakan papan
+    beroda (skateboard) untuk melakukan berbagai gerakan dan trik.
+    Skateboard berkembang sebagai sarana olahraga, hiburan, dan gaya hidup,
+    terutama di kalangan anak muda.
+  </p>
+
+  <p>
+    Di Indonesia, skateboard semakin populer dan sering dijumpai di skatepark,
+    jalanan kota (street skate), serta dalam berbagai kompetisi nasional maupun
+    internasional.
+  </p>
+
+  <hr>
+
+  <h2>Trik Skateboard Indonesia</h2>
+
+  <h3>1. Ollie</h3>
+  <p>
+    Ollie adalah trik dasar dalam skateboard yang memungkinkan skater
+    melompat ke udara tanpa menggunakan tangan. Trik ini menjadi dasar
+    untuk mempelajari trik lainnya.
+  </p>
+
+  <h3>2. Kickflip</h3>
+  <p>
+    Kickflip adalah trik memutar papan ke depan menggunakan kaki depan.
+    Trik ini sangat populer dan sering digunakan dalam street skateboard.
+  </p>
+
+  <h3>3. Heelflip</h3>
+  <p>
+    Heelflip merupakan trik flip menggunakan tumit kaki depan dengan arah
+    putaran berlawanan dari kickflip.
+  </p>
+
+  <h3>4. Boardslide</h3>
+  <p>
+    Boardslide dilakukan dengan meluncurkan papan di atas rail atau pagar
+    menggunakan bagian tengah papan.
+  </p>
+
+  <h3>5. Pop Shove-It</h3>
+  <p>
+    Pop Shove-It adalah trik memutar papan 180 derajat secara horizontal
+    tanpa memutar tubuh skater.
+  </p>
+</div>
